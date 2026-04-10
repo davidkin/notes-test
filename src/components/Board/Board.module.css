@@ -1,0 +1,62 @@
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--board-bg);
+  background-image: radial-gradient(
+    circle,
+    var(--board-dot-color) var(--board-dot-size),
+    transparent var(--board-dot-size)
+  );
+  background-size: var(--board-dot-gap) var(--board-dot-gap);
+  overflow: hidden;
+}
+
+.guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background-color: var(--board-bg);
+  padding: 32px 48px;
+  border: 2px dashed #ccc;
+  border-radius: 16px;
+}
+
+.guideTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #888;
+}
+
+.guideSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.guideStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #999;
+  font-size: 14px;
+}
+
+.guideIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}

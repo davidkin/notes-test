@@ -1,0 +1,36 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --board-bg: #f0f0f0;
+  --board-dot-color: #d0d0d0;
+  --board-dot-size: 2px;
+  --board-dot-gap: 24px;
+  --note-border-radius: 3px;
+  --note-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --note-shadow-dragging: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --trash-bg: rgba(0, 0, 0, 0.06);
+  --trash-bg-active: rgba(220, 50, 50, 0.15);
+  --trash-border: #aaa;
+  --trash-border-active: #d33;
+  --toolbar-bg: #ffffff;
+  --toolbar-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: 14px;
+  color: #333;
+}
