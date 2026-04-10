@@ -1,7 +1,5 @@
 # Sticky Notes
 
-I built this as a take-home task — a sticky notes board where you can create, move, resize, and delete notes. No libraries for the UI, just React and TypeScript. I wanted to keep things simple but still make the interactions feel smooth.
-
 ## What it can do
 
 ### Core (all 4 implemented)
@@ -71,6 +69,20 @@ pointerup — dispatch(MOVE_NOTE) — React catches up
 
 This keeps dragging smooth at 60fps.
 
+## Where to look
+
+In case it helps with the review — here's where the interesting stuff lives:
+
+**Architecture** — I went with `useReducer` + Context. The reducer (`state/notesReducer.ts`) handles everything through typed actions (`types/actions.ts`). The idea was to keep all state changes in one place so it's easy to follow what's going on.
+
+**Performance** — The drag hook (`hooks/useDrag.ts`) is probably the most interesting file. I'm bypassing React during movement and writing directly to the DOM via CSS `transform`. Updates are capped at 60fps with `requestAnimationFrame`. Notes are wrapped in `React.memo` so moving one doesn't re-render the rest.
+
+**TypeScript** — Types are in `types/note.ts` and `types/actions.ts`. I used a discriminated union for actions so TypeScript narrows the payload automatically. Colors are a strict union of 6 hex values. I tried to keep typing practical rather than over-engineered.
+
+**Code patterns** — `useDrag` and `useResize` follow the same structure (pointer capture → rAF loop → commit on pointerup). Text editing uses local state and only dispatches on blur to avoid re-rendering all notes on every keystroke.
+
+**Usability** — Two ways to create (button + double-click), two ways to delete (× button + trash zone). There's a getting started guide on the empty board, and size validation so notes always fit on screen.
+
 ## What's where
 
 ### Components
@@ -107,7 +119,7 @@ This keeps dragging smooth at 60fps.
 
 ## Testing
 
-I wrote up 34 manual test cases in [TEST_CASES.md](TEST_CASES.md). They cover all the core features, bonus features, and some edge cases I thought were worth checking.
+I put together 44 manual test cases in [TEST_CASES.md](TEST_CASES.md) — they cover creating, moving, resizing, deleting, text editing, z-index, colors, persistence, and some edge cases.
 
 ## Stack
 
